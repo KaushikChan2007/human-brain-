@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NeuroLab — Experience Your Brain's Processing Limits</title>
+  <meta name="description" content="Experience your brain's processing limits firsthand. Test reaction speed, blind spot predictive filling, change blindness, the Stroop effect, memory span, and visual illusions.">
+  
+  <!-- SEO Tags -->
+  <meta property="og:title" content="NeuroLab — Experience Your Brain's Processing Limits">
+  <meta property="og:description" content="An interactive single-session laboratory revealing the latency, bottlenecks, and illusions running inside your skull.">
+  <meta property="og:type" content="website">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Ambient Spotlight Halos -->
+  <div class="ambient-glow-container">
+    <div class="ambient-spot ambient-spot-1"></div>
+    <div class="ambient-spot ambient-spot-2"></div>
+    <div class="ambient-spot ambient-spot-3"></div>
+  </div>
+
+  <!-- Global SVG Definitions -->
+  <svg style="display: none;">
+    <defs>
+      <linearGradient id="gradient-logo" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#00f2fe" />
+        <stop offset="100%" stop-color="#7f00ff" />
+      </linearGradient>
+      
+      <!-- Card Icons -->
+      <g id="icon-reaction">
+        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="12" cy="12" r="10" stroke-width="1.5" stroke-dasharray="3 3"/>
+      </g>
+      <g id="icon-blindspot">
+        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="12" cy="12" r="3" stroke-width="2"/>
+        <circle cx="18" cy="12" r="1.5" fill="currentColor" stroke="none"/>
+        <path d="M18 10v4" stroke-width="1.5" stroke-linecap="round"/>
+      </g>
+      <g id="icon-changeblindness">
+        <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z" stroke-width="2"/>
+        <path d="M12 6v6l4 2" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="12" cy="12" r="9" stroke-width="1" stroke-dasharray="4 2"/>
+      </g>
+      <g id="icon-stroop">
+        <circle cx="8" cy="12" r="6" stroke-width="2" stroke-opacity="0.8"/>
+        <circle cx="16" cy="12" r="6" stroke-width="2" stroke-opacity="0.8"/>
+        <path d="M12 8v8" stroke-width="2" stroke-linecap="round"/>
+      </g>
+      <g id="icon-memory">
+        <rect x="3" y="3" width="7" height="7" rx="1" stroke-width="2"/>
+        <rect x="14" y="3" width="7" height="7" rx="1" stroke-width="2"/>
+        <rect x="3" y="14" width="7" height="7" rx="1" stroke-width="2"/>
+        <rect x="14" y="14" width="7" height="7" rx="1" stroke-width="2"/>
+      </g>
+      <g id="icon-predictions">
+        <rect x="2" y="2" width="20" height="20" rx="4" stroke-width="2"/>
+        <path d="M2 12h20M12 2v20" stroke-width="1.5"/>
+        <path d="M7 7h10v10H7z" stroke-width="1" stroke-dasharray="2 2"/>
+      </g>
+    </defs>
+  </svg>
+
+  <div id="app-root">
+    <!-- App Header -->
+    <header class="app-header" id="app-header">
+      <div class="logo-container">
+        <svg class="logo-icon" viewBox="0 0 24 24">
+          <path d="M12 4c-3.5 0-6 2.5-6 6 0 1.5.5 2.5 1.5 3.5C7 14 6.5 15.5 6.5 17c0 2 1.5 3.5 3.5 3.5 1.5 0 2.5-.5 3.5-1.5 1 1 2 1.5 3.5 1.5 2 0 3.5-1.5 3.5-3.5 0-1.5-.5-3-1-3.5 1-1 1.5-2 1.5-3.5 0-3.5-2.5-6-6-6z"/>
+          <path d="M12 4v16M8 10h8" stroke-dasharray="2 2"/>
+        </svg>
+        <span style="font-family: var(--font-header); font-weight: 700; letter-spacing: 0.25em; font-size: 1rem; color: var(--text-main);">NEUROLAB</span>
+      </div>
+      <h1 class="app-title">Design the Brain</h1>
+      <p class="app-subtitle">Experience firsthand the latency bottlenecks, visual fictions, and executive conflicts running inside your skull right now. Pure client-side sensory measurements.</p>
+    </header>
+
+    <!-- Main Dynamic Container -->
+    <main id="app-container">
+      <!-- Landing Page Grid View -->
+      <div class="modules-grid" id="landing-grid-view">
+        
+        <!-- Card 1: Reaction Speed -->
+        <a href="#/reaction" class="module-card card-reaction" id="card-reaction">
+          <div class="card-glow"></div>
+          <div>
+            <div class="card-icon-container">
+              <svg class="card-icon" viewBox="0 0 24 24" fill="none">
+                <use href="#icon-reaction" />
+              </svg>
+            </div>
+            <div class="card-content">
+              <h2 class="card-title">01. Reaction Speed</h2>
+              <p class="card-hook">Your reflexes aren't instant. Prove how long it takes for electrical signals to cross your synapses.</p>
+            </div>
+          </div>
+          <span class="card-action">
+            Measure Latency 
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </span>
+        </a>
+
+        <!-- Card 2: Blind Spot -->
+        <a href="#/blindspot" class="module-card card-blindspot" id="card-blindspot">
+          <div class="card-glow"></div>
+          <div>
+            <div class="card-icon-container">
+              <svg class="card-icon" viewBox="0 0 24 24" fill="none">
+                <use href="#icon-blindspot" />
+              </svg>
+            </div>
+            <div class="card-content">
+              <h2 class="card-title">02. The Blind Spot</h2>
+              <p class="card-hook">There is a literal hole in your vision. Find it, and watch your brain fake reality to hide it.</p>
+            </div>
+          </div>
+          <span class="card-action">
+            Expose the Gap 
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </span>
+        </a>
+
+        <!-- Card 3: Change Blindness -->
+        <a href="#/changeblindness" class="module-card card-changeblindness" id="card-changeblindness">
+          <div class="card-glow"></div>
+          <div>
+            <div class="card-icon-container">
+              <svg class="card-icon" viewBox="0 0 24 24" fill="none">
+                <use href="#icon-changeblindness" />
+              </svg>
+            </div>
+            <div class="card-content">
+              <h2 class="card-title">03. Change Blindness</h2>
+              <p class="card-hook">You think you see everything around you. A tiny flash of gray will prove you don't.</p>
+            </div>
+          </div>
+          <span class="card-action">
+            Test Attention 
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </span>
+        </a>
+
+        <!-- Card 4: Stroop Effect -->
+        <a href="#/stroop" class="module-card card-stroop" id="card-stroop">
+          <div class="card-glow"></div>
+          <div>
+            <div class="card-icon-container">
+              <svg class="card-icon" viewBox="0 0 24 24" fill="none">
+                <use href="#icon-stroop" />
+              </svg>
+            </div>
+            <div class="card-content">
+              <h2 class="card-title">04. Stroop Conflict</h2>
+              <p class="card-hook">Your reading habits are involuntary. Race your executive function against your own habits.</p>
+            </div>
+          </div>
+          <span class="card-action">
+            Trigger Conflict 
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </span>
+        </a>
+
+        <!-- Card 5: Memory Span -->
+        <a href="#/memory" class="module-card card-memory" id="card-memory">
+          <div class="card-glow"></div>
+          <div>
+            <div class="card-icon-container">
+              <svg class="card-icon" viewBox="0 0 24 24" fill="none">
+                <use href="#icon-memory" />
+              </svg>
+            </div>
+            <div class="card-content">
+              <h2 class="card-title">05. Working Memory</h2>
+              <p class="card-hook">Test your cognitive scratchpad's capacity and see if you hit Miller's magic threshold.</p>
+            </div>
+          </div>
+          <span class="card-action">
+            Verify Buffer 
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </span>
+        </a>
+
+        <!-- Card 6: Predictive Illusions -->
+        <a href="#/predictions" class="module-card card-predictions" id="card-predictions">
+          <div class="card-glow"></div>
+          <div>
+            <div class="card-icon-container">
+              <svg class="card-icon" viewBox="0 0 24 24" fill="none">
+                <use href="#icon-predictions" />
+              </svg>
+            </div>
+            <div class="card-content">
+              <h2 class="card-title">06. Predictive Illusions</h2>
+              <p class="card-hook">Your eyes don't lie to you. Your brain does, on purpose. Experience it live.</p>
+            </div>
+          </div>
+          <span class="card-action">
+            Deconstruct Vision 
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </span>
+        </a>
+
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
